@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SubZero Club - Cadastro</title>
+
+
+  <style>
+    /* ===== ESTILO GERAL ===== */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background: linear-gradient(#0072ff, #00c6ff, #bdfcfc);
+      background-attachment: fixed;
+    }
+
+
+    /* ===== CAIXA DE CADASTRO ===== */
+    .caixa {
+      background: white;
+      width: 350px;
+      margin: 60px auto;
+      padding: 50px;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+
+
+    .caixa h1 {
+      color: #0072ff;
+      margin-bottom: 5px;
+    }
+
+
+    .caixa h2 {
+      color: #333;
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+
+    .caixa input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0 18px 0;
+      border: 1.5px solid #0072ff;
+      border-radius: 8px;
+      outline: none;
+      font-size: 14px;
+    }
+
+
+    .caixa input:focus {
+      border-color: #00c6ff;
+      box-shadow: 0 0 5px #00c6ff;
+    }
+
+
+    .caixa button {
+      width: 100%;
+      background-color: #0072ff;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 15px;
+      transition: background 0.3s;
+    }
+
+
+    .caixa button:hover {
+      background-color: #0056b3;
+    }
+
+
+    .caixa a {
+      color: #0072ff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+
+    .caixa a:hover {
+      text-decoration: underline;
+    }
+
+
+    footer {
+      background-color: #0072ff;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 80px;
+      font-size: 14px;
+      border-top-left-radius: 15px;
+      border-top-right-radius: 15px;
+      box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+
+
+<body>
+
+
+  <main>
+    <section class="caixa">
+      <h1>🧤 SubZero Club</h1>
+      <h2>Criar Conta</h2>
+
+
+      <label>Usuário:</label>
+      <input type="text" id="usuario" placeholder="Digite seu nome">
+
+
+      <label>Email:</label>
+      <input type="text" id="email" placeholder="Digite seu email">
+
+
+      <label>Senha:</label>
+      <input type="password" id="senha" placeholder="Digite sua senha">
+
+
+      <label>Confirmar Senha:</label>
+      <input type="password" id="confirmarSenha" placeholder="Confirme sua senha">
+
+
+      <button onclick="fazerCadastro()">Cadastrar</button>
+
+
+      <br><br>
+      <h4>❄️ Já possui uma conta? <a href="login.html">Fazer login</a></h4>
+    </section>
+  </main>
+
+
+  <footer>
+    <p>© 2025 SubZero Club — Todos os direitos reservados ❄️</p>
+  </footer>
+
+
+  <script>
+    // ====== FUNÇÃO DE CADASTRO ======
+    function fazerCadastro() {
+      const usuario = document.getElementById("usuario").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const senha = document.getElementById("senha").value.trim();
+      const confirmarSenha = document.getElementById("confirmarSenha").value.trim();
+
+
+      if (!usuario || !email || !senha || !confirmarSenha) {
+        alert("Por favor, preencha todos os campos!");
+        return;
+      }
+
+
+      if (senha !== confirmarSenha) {
+        alert("As senhas não conferem!");
+        return;
+      }
+
+
+      // Recupera usuários existentes
+      const usuariosSalvos = JSON.parse(localStorage.getItem("usuarios")) || [];
+
+
+      // Verifica se o usuário já existe
+      const usuarioExiste = usuariosSalvos.some(u => u.nome === usuario || u.email === email);
+
+
+      if (usuarioExiste) {
+        alert("Usuário ou e-mail já cadastrado!");
+        return;
+      }
+
+
+      // Adiciona novo usuário
+      usuariosSalvos.push({ nome: usuario, email: email, senha: senha });
+      localStorage.setItem("usuarios", JSON.stringify(usuariosSalvos));
+
+
+      alert("Cadastro feito com sucesso!");
+      window.location.href = "login.html"; // 🔹 redireciona para login
+    }
+
+
+    // ====== NAVEGAÇÃO ======
+    function irParaLogin() {
+      window.location.href = "login.html";
+    }
+
+
+    function irParaHome() {
+      window.location.href = "index.html";
+    }
+  </script>
+
+
+</body>
+</html>
+
+
+

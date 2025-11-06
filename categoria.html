@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categoria | SubZero Club</title>
+  <style>
+    body {
+      background-color: #bdfcfc;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: linear-gradient(90deg, #00c6ff, #0072ff);
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      margin-left: 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    h1 {
+      color: #0072ff;
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 16px;
+      color: #555;
+    }
+
+    .voltar {
+      margin-top: 30px;
+      display: inline-block;
+      background: #0072ff;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+
+    .voltar:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">SubZero Club</div>
+    <nav>
+      <a href="index.html">Início</a>
+      <a href="carrinho.html">Carrinho</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h1 id="tituloCategoria">Categoria</h1>
+    <p id="descricaoCategoria">Carregando informações...</p>
+    <a href="index.html" class="voltar">⬅ Voltar</a>
+  </div>
+
+  <script>
+    // Pega o nome da categoria salva no localStorage
+    const categoria = localStorage.getItem('categoriaSelecionada');
+
+    // Mostra o nome da categoria
+    const titulo = document.getElementById('tituloCategoria');
+    const descricao = document.getElementById('descricaoCategoria');
+
+    if (categoria) {
+      titulo.innerText = categoria;
+      descricao.innerText = `Aqui você verá produtos da categoria "${categoria}". Em breve teremos novidades!`;
+    } else {
+      titulo.innerText = "Categoria não encontrada";
+      descricao.innerText = "Volte à página inicial para escolher uma categoria.";
+    }
+  </script>
+</body>
+</html>

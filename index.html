@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SubZero Club</title>
+
+
+
+
+  <style>
+
+
+    /* Pagina Principal */
+
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+
+
+
+    body {
+      background-color: #bdfcfc;
+      line-height: 1.6;
+    }
+
+
+
+
+    /* Cabeçalho */
+
+
+
+
+
+
+    header {
+      background: linear-gradient(90deg, #00c6ff, #0072ff);
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+
+
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+
+
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+
+
+
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+
+
+
+    nav a:hover {
+      color: #fff;
+      text-shadow: 0 0 5px #fff;
+    }
+
+
+    /* Área de autenticação do Login */
+
+
+    .auth-area {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+
+    .auth-btn {
+        background-color: #00c6ff;
+        color: white;
+        border: none;
+        padding: 6px 12px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: background 0.3s;
+    }
+
+
+    .auth-btn:hover {
+        background-color: #0072ff;
+}
+
+
+
+
+    /* Container principal */
+
+
+    .container {
+      display: flex;
+      padding: 20px;
+      gap: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+      
+    }
+
+
+
+
+    /* Barra Lateral */
+
+
+
+
+    .barra-lateral {
+      width: 220px;
+      background: white;
+      padding: 20px;
+      border-radius: 30px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+      flex-shrink: 0;
+    }
+
+
+
+
+    .barra-lateral h3 {
+      margin-bottom: 15px;
+      color: #333;
+      font-size: 18px;
+      border-bottom: 2px solid #0072ff;
+      padding-bottom: 5px;
+    }
+
+
+
+
+    .barra-lateral ul {
+      list-style: none;
+    }
+
+
+
+
+    .barra-lateral li {
+      margin-bottom: 12px;
+    }
+
+
+
+
+    .barra-lateral a {
+      text-decoration: none;
+      color: #0072ff;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+
+
+
+    .barra-lateral a:hover {
+      color: #0056b3;
+      text-decoration: underline;
+    }
+
+
+
+   /* Carrinho */
+
+   
+   #carrinho {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 30px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .item-carrinho {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ddd;
+      padding: 10px 0;
+    }
+
+    .item-carrinho button {
+      background: #ff4b4b;
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+
+    .item-carrinho button:hover {
+      background: #d93b3b;
+    }
+
+    .total {
+      text-align: right;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    .finalizar {
+      display: block;
+      background: #00c851;
+      margin: 15px auto 0;
+      padding: 10px 20px;
+      border-radius: 6px;
+    }
+
+    .finalizar:hover {
+      background: #009a3d;
+    }
+
+
+
+    /* Conteúdo Principal */
+
+
+
+
+    main {
+      flex: 1;
+    }
+
+
+
+
+
+
+    /* Banner */
+
+
+
+
+
+
+    .banner {
+      height: 300px;
+      background: url('https://cdn.pixabay.com/photo/2016/11/29/07/16/balancing-1868051_1280.jpg') no-repeat center center;
+      background-size: cover;
+      border-radius: 12px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+
+
+
+
+    .banner::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+    }
+
+
+
+
+    .banner-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: rgb(255, 255, 255);
+      z-index: 2;
+    }
+
+
+
+
+    .banner-content h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+    }
+
+
+
+
+
+
+
+
+    /* Categorias */
+
+
+
+
+
+
+    .titulo-Categorias {
+      font-size: 22px;
+      margin: 25px 0 15px;
+      color: #333;
+      font-weight: 600;
+      text-align: center;
+    }
+
+
+
+
+    .categorias {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+
+
+
+    .categoria {
+      background: #0072ff;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-weight: 600;
+      color: #ffffff;
+      font-size: 14px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+
+
+
+    .categoria:hover {
+      background: #00f5fd;
+      transform: scale(1.05);
+    }
+
+
+
+
+
+
+
+
+    /* Produtos */
+
+
+
+
+
+
+    .produtos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 22px;
+    }
+
+
+
+
+    .produto {
+      background: white;
+      padding: 16px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+
+
+
+    .produto:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    }
+
+
+
+
+    .produto img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      background: #f0f0f0;
+    }
+
+
+
+
+    .produto h4 {
+      margin: 12px 0 8px;
+      font-size: 16px;
+      color: #222;
+    }
+
+
+
+
+    .produto p {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+
+
+
+    .produto button {
+      background: #0072ff;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      width: 100%;
+      transition: background 0.3s;
+    }
+
+    .tamanho {
+        width: 100%;
+        padding: 6px;
+        border-radius: 6px;
+        border: 1px solid #0072ff;
+        margin-bottom: 10px;
+        font-weight: 500;
+        color: #333;    
+}
+
+
+
+
+
+/* SESSÃO SOBRE */
+
+
+
+
+
+
+.sobre {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 40px;
+  background: #0080ff;
+}
+
+
+.sobre .texto {
+  flex: 1 1 400px;
+  padding: 20px;
+  color: #f0f0f0;
+}
+
+
+.sobre .texto h2 {
+  color: #f8f8f8;
+  margin-bottom: 15px;
+}
+
+
+.sobre .imagem {
+  flex: 400px;
+  text-align: center;
+}
+
+
+.sobre .imagem img {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 15px 10px rgba(0, 0, 0, 0.2);
+}
+
+
+
+
+
+
+    /* SESSÃO Rodapé */
+
+
+
+
+.rodape {
+      background: linear-gradient(90deg, #0072ff, #00c6ff);
+      color: white;
+      padding: 30px 20px 10px;
+      margin-top: 50px;
+      box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.1);
+      border-top-left-radius: 15px;
+      border-top-right-radius: 15px;
+}
+.rodape-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      max-width: 1200px;
+      margin: 0 auto;
+      gap: 20px;
+}
+.rodape-info h3 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+}
+.rodape-links a {
+      display: block;
+      color: white;
+      text-decoration: none;
+      margin-bottom: 8px;
+      transition: color 0.3s;
+}
+.rodape-links a:hover {
+      color: #e0e0e0;
+      text-decoration: underline;
+}
+.rodape-contato p {
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+}
+.rodape-copy {
+      text-align: center;
+      margin-top: 25px;
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 10px;
+}
+
+
+
+
+
+
+
+
+    /* @media (max- width: ) serve para redimencionar para telas de pc e mobile */
+
+
+
+
+/*
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        padding: 15px;
+      }
+
+
+
+
+      .sidebar {
+        width: 100%;
+      }
+
+
+
+
+      nav ul {
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+
+
+
+      .banner {
+        height: 200px;
+      }
+
+
+
+
+      .banner-content h1 {
+        font-size: 2rem;
+      }
+
+
+
+
+      .section-title {
+        font-size: 20px;
+      }
+       */
+
+
+  </style>
+ 
+</head>
+<body>
+
+
+
+
+  <!-- Cabeçalho Inicial -->
+  <header>
+    <div class="logo">SubZero Club</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">INICIO</a></li>
+        <li><a href="carrinho.html">CARRINHO</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+
+
+  <div class="container">
+    <!-- Menu Lateral -->
+    <aside class="barra-lateral">             <!-- <Aside> serve para criar a barra/painel lateral-->
+      <h3>Menu</h3>
+      <ul>
+        <li><a href="cadastro.html">Cadastro</a></li>
+
+
+        <!-- Direcionamento para Login -->
+            <div id="authArea">
+                <span id="usuarioNome"></span>
+                <button id="btnSair" style="display:none" onclick="sair()">Sair</button>
+                <a id="btnLogin" href="login.html">Login</a>
+            </div>
+
+
+            <li></li>
+        <li><a href="contato.html">Entrar em Contato</a></li>
+      </ul>
+     
+    </aside>
+
+
+
+
+    <!-- Conteúdo Principal -->
+    <main>
+      <!-- Banner -->
+      <div class="banner">
+        <div class="banner-content">
+          <h1>SubZero Club</h1>
+          <p>Moda que te aquece mesmo no frio!</p>
+        </div>
+      </div>
+
+
+
+
+      <!-- Categorias -->
+      <h2 class="titulo-Categorias">Categorias</h2>
+      <div class="categorias">
+        <div class="categoria">Acessórios</div>
+        <div class="categoria">Conjuntos</div>
+        <div class="categoria">Calçados</div>
+        <div class="categoria">Moda Esportiva</div>
+        <div class="categoria">Moda Praia</div>
+      </div>
+
+
+
+
+      <!-- Produtos -->
+
+<h2 class="titulo-Produtos">Mais Vendidos 🔥</h2>
+<div class="produtos">
+  <div class="produto">
+    <img src="https://static.dafiti.com.br/p/Relaxado-Kit-2-Jaquetas-Moletom-Relaxado-Blusa-de-Frio-Masculina-Com-Capuz-e-Z%C3%ADper-Cinza-Chumbo-3489-12591621-1-zoom.jpg" alt="Produto 1">
+    <h4>Kit 2 Jaquetas Moleton</h4>
+    <p>R$ 129,90</p>
+    <label for="tamanho1">Tamanho:</label>
+    <select id="tamanho1" class="tamanho">
+      <option>P</option>
+      <option>M</option>
+      <option>G</option>
+      <option>GG</option>
+    </select>
+    <button>Comprar</button>
+  </div>
+
+  <div class="produto">
+    <img src="https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcS-FuwBfpeCokq0b6fo3sO3lu_Xs2MLi7VsIANp2hLkTMOG9IIBrHh0szs96ZWFFdSUDoTYrXtFm57pVbeODCDy6FCrUfFgyMtQAdA7FfPLFSNmgwNNxl3I" alt="Produto 2">
+    <h4>Blusa De Frio Com Bolso Canguru Capuz Masculino</h4>
+    <p>R$ 59,90</p>
+    <label for="tamanho2">Tamanho:</label>
+    <select id="tamanho2" class="tamanho">
+      <option>P</option>
+      <option>M</option>
+      <option>G</option>
+      <option>GG</option>
+    </select>
+    <button>Comprar</button>
+  </div>
+
+  <div class="produto">
+    <img src="https://images.tcdn.com.br/img/img_prod/1077394/bon_inverno_masculino_trmico_c_protetor_de_orelha_1_20250819131912_64e8ceee4df5.jpg" alt="Produto 3">
+    <h4>Boné Masculino Inverno Térmico com Protetor de Orelha</h4>
+    <p>R$ 89,90</p>
+    <label for="tamanho3">Tamanho:</label>
+    <select id="tamanho3" class="tamanho">
+      <option>56</option>
+      <option>58</option>
+      <option>60</option>
+    </select>
+    <button>Comprar</button>
+  </div>
+
+  <div class="produto">
+    <img src="https://anellimn.com/cdn/shop/files/LuvadeFioLa_3.png?v=1748532057" alt="Produto 4">
+    <h4>Luva De Frio Lã Inverno</h4>
+    <p>R$ 97,90</p>
+    <label for="tamanho4">Tamanho:</label>
+    <select id="tamanho4" class="tamanho">
+      <option>P</option>
+      <option>M</option>
+      <option>G</option>
+    </select>
+    <button>Comprar</button>
+  </div>
+</div>
+
+<p></p>
+
+<h2 class="titulo-Produtos">Kits Moda Esportiva</h2> <p></p>
+<div class="produtos">
+  <div class="produto">
+    <img src="https://http2.mlstatic.com/D_Q_NP_2X_748224-MLB82556821668_032025-T-kit-3-conjunto-dry-fit-masculino-academia-fitness-lisa-malha.webp" alt="Produto 1">
+    <h4>Kit 3 Blusas + 3 Bermudas Moda Esportiva</h4>
+    <p>R$ 197,90</p>
+    <label for="tamanho5">Tamanho:</label>
+    <select id="tamanho5" class="tamanho">
+      <option>P</option>
+      <option>M</option>
+      <option>G</option>
+      <option>GG</option>
+    </select>
+    <button>Comprar</button>
+  </div>
+
+  <div class="produto">
+    <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m7ztd9twvmk127" alt="Produto 2">
+    <h4>Kit 4 Bermudas Esportivas</h4>
+    <p>R$ 119,90</p>
+    <label for="tamanho6">Tamanho:</label>
+    <select id="tamanho6" class="tamanho">
+      <option>38</option>
+      <option>40</option>
+      <option>42</option>
+      <option>44</option>
+      <option>46</option>
+    </select>
+    <button>Comprar</button>
+  </div>
+
+  <div class="produto">
+    <img src="https://down-br.img.susercontent.com/file/br-11134207-7r98o-m3cq0ldp7y2dfc" alt="Produto 3">
+    <h4>Kit Blusa e Bermuda Listrada</h4>
+    <p>R$ 97,90</p>
+    <label for="tamanho7">Tamanho:</label>
+    <select id="tamanho7" class="tamanho">
+      <option>P</option>
+      <option>M</option>
+      <option>G</option>
+    </select>
+    <button>Comprar</button>
+  </div>
+
+  <div class="produto">
+    <img src="https://static.netshoes.com.br/produtos/kit-3-camisetas-via-basic-manga-longa-dry-uv-protecao-solar-masculina/06/QH9-0060-006/QH9-0060-006_zoom1.jpg?ts=1755268660&ims=326x" alt="Produto 4">
+    <h4>Kit 3 Blusas Moda Esportiva Manga Longa</h4>
+    <p>R$ 97,90</p>
+    <label for="tamanho8">Tamanho:</label>
+    <select id="tamanho8" class="tamanho">
+      <option>P</option>
+      <option>M</option>
+      <option>G</option>
+      <option>GG</option>
+    </select>
+    <button>Comprar</button>
+  </div>
+</div>
+
+   
+    </main>  
+  </div>
+
+
+  <section class="sobre">
+    <div class="texto">
+      <h2>Quem Somos</h2>
+      <p>
+        A SubZero Club surgiu com a missão de redefinir a moda de inverno no Brasil.
+Inspirada nas baixas temperaturas e nas altas tendências, nossa marca combina design moderno, conforto térmico e qualidade premium para quem busca enfrentar o frio com estilo.
+       
+      </p>
+
+
+<p>---------------------------------------------</p>
+      <p>
+        Não é só moda. É atitude congelante com alma quente.
+      </p>
+    </div>
+
+
+    <div class="imagem">
+      <img src="https://blog.lojafreeway.com.br/wp-content/uploads/Moda-Inverno-para-Homens-Aprenda-o-que-Vestir-no-Frio.jpg" alt="Moda Inverno Sobre">
+    </div>
+  </section>
+  </div>
+
+
+
+
+<!-- Rodapé -->
+
+
+
+
+  <footer class="rodape">
+    <div class="rodape-container">
+      <div class="rodape-info">
+        <h3>SubZero Club</h3>
+        <p>Cada peça foi feita para aquecer seu corpo — e destacar quem você é. ❄️</p>
+      </div>
+
+
+      <div class="rodape-links">
+        <a href="index.html">Início</a>
+        <a href="contato.html">Contato</a>
+      </div>
+
+
+      <div class="rodape-contato">
+        <p>📞 (11) 99999-9999</p>
+        <p>📧 contato@subzeroclub.com</p>
+      </div>
+    </div>
+
+
+    <!-- Linha divisória -->
+
+
+    <div class="rodape-copy">
+      <p>&copy; 2025 SubZero Club — Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+
+  <!-- JavaScript para interação -->
+  <script>
+
+ // Quando clicar em uma categoria, salva o nome e redireciona
+ document.querySelectorAll('.categoria').forEach(categoria => {
+    categoria.addEventListener('click', function() {
+      const categoriaEscolhida = this.innerText;
+      localStorage.setItem('categoriaSelecionada', categoriaEscolhida);
+      window.location.href = "categoria.html"; // redireciona para a página da categoria
+    });
+  });
+
+
+    // Botão de compra
+
+document.querySelectorAll('.produto button').forEach(button => {
+  button.addEventListener('click', function(e) {
+    e.stopPropagation(); // Evita acionar o clique no produto
+    alert('Produto adicionado ao carrinho!');
+
+    const produto = {
+      nome: this.parentElement.querySelector('h4').innerText,
+      preco: this.parentElement.querySelector('p').innerText.replace('R$', '').trim(),
+      imagem: this.parentElement.querySelector('img').src
+    };
+
+    let carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+    carrinho.push(produto);
+    localStorage.setItem('carrinho', JSON.stringify(carrinho));
+
+    // Redireciona para a página do carrinho
+    window.location.href = "carrinho.html";
+  });
+});
+  </script>
+
+
+ <!-- JavaScript para Sistema de Login/Saida -->
+
+  <script>
+    <!-- 🔹 Sistema de Login/Saída -->
+    document.addEventListener('DOMContentLoaded', atualizarInterface);
+
+
+    function atualizarInterface() {
+      const usuario = localStorage.getItem("usuarioLogado");
+      const nomeSpan = document.getElementById("usuarioNome");
+      const btnLogin = document.getElementById("btnLogin");
+      const btnSair = document.getElementById("btnSair");
+
+
+      if (usuario) {
+        nomeSpan.textContent = `Olá, ${usuario}!`;
+        btnLogin.style.display = "none";
+        btnSair.style.display = "inline-block";
+      } else {
+        nomeSpan.textContent = "";
+        btnLogin.style.display = "inline-block";
+        btnSair.style.display = "none";
+      }
+    }
+
+
+    function sair() {
+      localStorage.removeItem("usuarioLogado");
+      alert("Você saiu da sua conta.");
+      window.location.href = "login.html";
+    }
+ </script>
+
+
+</body>
+
+
+
+
+</html>
+

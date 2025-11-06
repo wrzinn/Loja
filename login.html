@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SubZero Club - Login</title>
+
+
+  <style>
+    /* ===== ESTILO GERAL ===== */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background: linear-gradient(#0072ff, #00c6ff, #bdfcfc);
+      background-attachment: fixed;
+    }
+
+
+    /* ===== CAIXA DE LOGIN ===== */
+    .caixa {
+      background: white;
+      width: 320px;
+      margin: 60px auto;
+      padding: 50px;
+      border-radius: 15px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+      text-align: center;
+    }
+
+
+    .caixa h1 {
+      color: #0072ff;
+      margin-bottom: 5px;
+    }
+
+
+    .caixa h2 {
+      color: #333;
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+
+    .caixa input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0 18px 0;
+      border: 1.5px solid #0072ff;
+      border-radius: 8px;
+      outline: none;
+      font-size: 14px;
+    }
+
+
+    .caixa input:focus {
+      border-color: #00c6ff;
+      box-shadow: 0 0 5px #00c6ff;
+    }
+
+
+    .caixa button {
+      width: 100%;
+      background-color: #0072ff;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 15px;
+      transition: background 0.3s;
+    }
+
+
+    .caixa button:hover {
+      background-color: #0056b3;
+    }
+
+
+    .caixa a {
+      color: #0072ff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+
+    .caixa a:hover {
+      text-decoration: underline;
+    }
+
+
+
+    /* SESSÃO RODAPÉ */
+    footer {
+      background-color: #0072ff;
+      color: white;
+      text-align: center;
+      padding: 30px;
+      margin-top: 750px;
+      font-size: 14px;
+      border-top-left-radius: 15px;
+      border-top-right-radius: 15px;
+      box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+
+
+    /* ===== LINK ESQUECI A SENHA ===== */
+    .esqueci-senha {
+      text-align: right;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .esqueci-senha a {
+      color: #0072ff;
+      text-decoration: none;
+    }
+
+    .esqueci-senha a:hover {
+      text-decoration: underline;
+    }
+
+  </style>
+</head>
+
+
+<body>
+  <main>
+    <section class="caixa">
+      <h1>🧤 SubZero Club</h1>
+      <h2>Login de Cliente</h2>
+      <label>Usuário:</label>
+      <input type="text" id="usuario" placeholder="Digite seu nome">
+      <label>Senha:</label>
+      <input type="password" id="senha" placeholder="Digite sua senha">
+
+       <!-- SESSÃO ESQUECI A SENHA -->
+        <div class="esqueci-senha">
+            <a href="esquecisenha.html">Esqueci minha senha</a>
+        </div>
+
+      <button onclick="fazerLogin()">Entrar</button>
+      <br><br>
+      <h4>❄️ Não possui uma conta? <a href="cadastro.html">Cadastre-se</a></h4>
+    </section>
+  </main>
+
+
+  <footer>
+    <p>© 2025 SubZero Club — Todos os direitos reservados ❄️.</p>
+  </footer>
+
+
+  <script>
+    // ===== LOGIN =====
+    function fazerLogin() {
+      const usuario = document.getElementById("usuario").value;
+      const senha = document.getElementById("senha").value;
+      const usuariosSalvos = JSON.parse(localStorage.getItem("usuarios")) || [];
+
+
+      const encontrado = usuariosSalvos.find(
+        (u) => u.nome === usuario && u.senha === senha
+      );
+
+
+      if (encontrado) {
+        localStorage.setItem("usuarioLogado", usuario);
+        alert("Bem-vindo(a) de volta, " + usuario + "!");
+        window.location.href = "index.html"; // redireciona para a página principal
+      } else {
+        alert("Usuário ou senha incorretos!");
+      }
+    }
+
+
+    // ===== CADASTRO =====
+    function cadastrar() {
+      const novoUsuario = document.getElementById("novoUsuario").value;
+      const novaSenha = document.getElementById("novaSenha").value;
+
+
+      if (novoUsuario && novaSenha) {
+        const usuariosSalvos = JSON.parse(localStorage.getItem("usuarios")) || [];
+        const jaExiste = usuariosSalvos.some((u) => u.nome === novoUsuario);
+
+
+        if (jaExiste) {
+          alert("Esse usuário já existe! Escolha outro nome.");
+          return;
+        }
+
+
+        usuariosSalvos.push({ nome: novoUsuario, senha: novaSenha });
+        localStorage.setItem("usuarios", JSON.stringify(usuariosSalvos));
+
+
+        alert("Cadastro realizado com sucesso!");
+        window.location.href = "login.html";
+      } else {
+        alert("Preencha todos os campos!");
+      }
+    }
+
+
+    // ===== SAIR =====
+    function sair() {
+      localStorage.removeItem("usuarioLogado");
+      alert("Você saiu da sua conta.");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>
+
+
+

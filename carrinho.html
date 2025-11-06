@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carrinho - SubZero Club</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #bdfcfc;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: linear-gradient(90deg, #00c6ff, #0072ff);
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+      margin: 0;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      text-shadow: 0 0 5px #fff;
+    }
+
+    main {
+      max-width: 800px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .produto {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .produto img {
+      width: 70px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .info {
+      flex: 1;
+      margin-left: 15px;
+    }
+
+    .info h4 {
+      margin: 0;
+      font-size: 16px;
+      color: #333;
+    }
+
+    .info p {
+      color: #555;
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    .excluir {
+      background-color: #ff5c5c;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .excluir:hover {
+      background-color: #e60000;
+    }
+
+    .total {
+      text-align: right;
+      font-size: 18px;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+
+    .finalizar {
+      display: block;
+      margin: 25px auto 0;
+      background-color: #0072ff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .finalizar:hover {
+      background-color: #00c6ff;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">SubZero Club</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">INÍCIO</a></li>
+        <li><a href="carrinho.html">CARRINHO</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h2>🛒 Seu Carrinho</h2>
+    <div id="listaCarrinho"></div>
+    <div class="total" id="total">Total: R$ 0,00</div>
+    <button class="finalizar" onclick="finalizarCompra()">Finalizar Compra</button>
+  </main>
+
+  <script>
+    function carregarCarrinho() {
+      const listaCarrinho = document.getElementById('listaCarrinho');
+      const totalSpan = document.getElementById('total');
+      const carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+      
+      listaCarrinho.innerHTML = '';
+      let total = 0;
+
+      if (carrinho.length === 0) {
+        listaCarrinho.innerHTML = '<p style="text-align:center;">Seu carrinho está vazio 😢</p>';
+      } else {
+        carrinho.forEach((produto, index) => {
+          const div = document.createElement('div');
+          div.classList.add('produto');
+          div.innerHTML = `
+            <img src="${produto.imagem}" alt="${produto.nome}">
+            <div class="info">
+              <h4>${produto.nome}</h4>
+              <p>R$ ${produto.preco}</p>
+            </div>
+            <button class="excluir" onclick="removerProduto(${index})">Excluir</button>
+          `;
+          listaCarrinho.appendChild(div);
+          total += parseFloat(produto.preco.replace(',', '.'));
+        });
+      }
+
+      totalSpan.textContent = 'Total: R$ ' + total.toFixed(2).replace('.', ',');
+    }
+
+    function removerProduto(index) {
+      const carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+      carrinho.splice(index, 1);
+      localStorage.setItem('carrinho', JSON.stringify(carrinho));
+      carregarCarrinho();
+    }
+
+    function finalizarCompra() {
+      const carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+      if (carrinho.length === 0) {
+        alert('Seu carrinho está vazio!');
+        return;
+      }
+      alert('Compra finalizada com sucesso! Obrigado pela preferência 🧊');
+      localStorage.removeItem('carrinho');
+      carregarCarrinho();
+    }
+
+    carregarCarrinho();
+  </script>
+
+</body>
+</html>
